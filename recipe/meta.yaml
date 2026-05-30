@@ -1,13 +1,13 @@
 {% set name = "schemdraw" %}
-{% set version = "0.19" %}
+{% set version = "0.23" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/schemdraw-{{ version }}.tar.gz
-  sha256: f39183f3090e607c7dbc41ebd3dddf2ae0ef1c81dcbab6c6e2429599559bd7e3
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/schemdraw-{{ version }}.tar.gz
+  sha256: e71afd5ec84edfd9b707331c5bcb49ed7133af85bd17dae461de3fc260b0132f
 
 build:
   noarch: python
