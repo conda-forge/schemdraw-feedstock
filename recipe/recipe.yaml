@@ -1,0 +1,45 @@
+context:
+  version: "0.23"
+
+package:
+  name: schemdraw
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/schemdraw/schemdraw-${{ version }}.tar.gz
+  sha256: e71afd5ec84edfd9b707331c5bcb49ed7133af85bd17dae461de3fc260b0132f
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - typing-extensions
+
+tests:
+  - python:
+      imports:
+        - schemdraw
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://schemdraw.readthedocs.io/
+  summary: Electrical circuit schematic drawing
+  repository: https://github.com/cdelker/schemdraw
+  license: MIT
+  license_file: LICENSE.txt
+
+extra:
+  recipe-maintainers:
+    - dkozel
+    - soapy1
